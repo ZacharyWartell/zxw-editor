@@ -172,7 +172,10 @@ async function saveDOM(handle) {
     // Write the contents of the file to the stream.
     let wholeDoc = new XMLSerializer().serializeToString(document);
 
-    // handle script fixups
+    /** handle script fixups
+     * 
+     *  i.e. XMLSerializer() converts operator characters to HTML entities (i.e. > to \u0026 gt;") which is not desired for <SCRIPT> elements since the content is typically JavaScript text.
+     */ 
     //let splits = wholeDoc.split(/\u003C\u002Fscript\u003E|\u003Cscript\u003E/);
     //let splitsStartScript = wholeDoc.split(/\u003Cscript[^\u003E]*\u003E/);  // start script tag
     let splitsStartScript = wholeDoc.split(/\u003Cscript\u003E/);  // start script tag            
@@ -183,7 +186,8 @@ async function saveDOM(handle) {
         if (splitsEndScript.length == 1) {
             wholeDoc += splitsEndScript[0];
         }
-        else if (splitsEndScript.length == 2) {
+        else if (splitsEndScript.length == 2) 
+        {
             const fixup = splitsEndScript[0].replaceAll("\u0026gt;", ">").replaceAll("\u0026lt;", "<").replaceAll("\u0026amp;", "&");
             wholeDoc += "\u003Cscript\u003E" + fixup + "\u003C\u002Fscript\u003E";
             wholeDoc += splitsEndScript[1];
@@ -203,8 +207,12 @@ async function saveDOM(handle) {
     //     }
     // }
 
-    // handle style fixups
-    splits = wholeDoc.split(/\u003C\u002Fstyle\u003E|\u003Cstyle\u003E/);
+    /*
+    handle style fixups
+
+    i.e. XMLSerializer() converts operator characters to HTML entities (i.e. > to \u0026 gt;") which is not desired for <STYLE> elements since the content is typically JavaScript text.
+    */
+    splits = wholeDoc.split(/\u003C\u002Fstyle\u003E|\u003Cstyle.*\u003E/);
     wholeDoc = "";
     for (let i = 0; i < splits.length; i++) {
         if (i % 2 == 0) {// odd members are not <STYLE> elements
