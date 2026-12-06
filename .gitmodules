@@ -4,3 +4,6 @@
 [submodule "git-modules/dev/zxw-env.git"]
 	path = git-modules/dev/zxw-env.git
 	url = ../zxw-env.git
+[submodule "git-modules/dev/zxw-git-modules.git"]
+	path = git-modules/dev/zxw-git-modules.git
+	url = ../zxw-git-modules.git
