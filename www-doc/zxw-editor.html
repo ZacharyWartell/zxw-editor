@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"><!-- zxw-editor BEGIN #1 --><!--
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <!-- zxw-editor BEGIN #1 --><!--
         All code delimited by 
             <!- - zxw-editor BEGIN -- !>
         and
@@ -298,15 +299,21 @@
 
         //const DEV_MODE=true;      
         const DEV_MODE = false;
-        class ZXW_EditorApp {
+         class ZXW_EditorApp {
             constructor() {
             }
 
             onload() {
                 let helpDialog = document.getElementById("HelpDialog");
-                document.getElementById("OpenButton").addEventListener('click', (e) => { this.openCallback(); });
-                document.getElementById("SaveButton").addEventListener('click', saveCallback);
-                document.getElementById("RedactSaveButton").addEventListener('click', redactSaveCallback);
+                /**
+                 * These are all done conditionally since subclasses may not have these elements in their HTML, and hence the getElementById() will return null.
+                 */
+                const ob = document.getElementById("OpenButton");
+                if (ob !== null) ob.addEventListener('click', (e) => { this.openCallback(); });
+                const sb = document.getElementById("SaveButton");
+                if (sb !== null) sb.addEventListener('click', saveCallback);
+                const rsb = document.getElementById("SaveButton");
+                if (rsb !== null) rsb.addEventListener('click', redactSaveCallback);
                 try {
                     buildHelpDialog();
                 }
@@ -316,12 +323,14 @@
 
                 window.helpDialog = helpDialog;
 
-                document.getElementById("EditMode").addEventListener('input',
-                    (e) => {
-                        if (!DEV_MODE) {
-                            const ph = document.getElementById("PlaceHolder");
-                            if (ph !== null) ph.addEventListener('click',
-                                (e) => {
+                const emb = document.getElementById("EditMode");
+                if (emb !== null) {
+                    emb.addEventListener('input',
+                        (e) => {
+                            if (!DEV_MODE) {
+                                const ph = document.getElementById("PlaceHolder");
+                                if (ph !== null) ph.addEventListener('click',
+                                    (e) => {
                                     const p = e.currentTarget.parentElement;
                                     e.currentTarget.remove()
                                     p.innerText = "... your content goes here ...";
@@ -332,34 +341,10 @@
                         for (let ce of ces) {
                             ce.setAttribute("contenteditable", e.currentTarget.checked ? "true" : "false");
                         }
-                    }
-                )
+                    });
+                }
                 this.postLoad();
-            }
-
-            /**
-             * @brief openCallback is a hook for subclasses to add code that should be executed when the Open button is clicked.
-             * The default zxw-editor does not implement any functionality for the Open button, because one 'opens' zxw-editor.html by simply opening it in a browser.  
-             * However, subclasses may want to implement functionality for the Open button.
-             * 
-             * \todo [subclasses] implement functionality for the Open button, e.g. open a local file and load it into the DOM.
-             */
-            async openCallback() {
-                console.log("openCallback");
-            }
-
-            /**
-             * @brief postLoad is a hook for subclasses to add code that should be executed after the onload() function has completed.
-             * 
-             * \todo [subclasses] implement functionality for the Open button, e.g. open a local file and load it into the DOM.
-             */
-            postLoad() {
-                
-            }
-
-            //static app = 
-        }
-        //window.helpDialog = helpDialog;
+            }//window.helpDialog = helpDialog;
     </script>
     <!-- zxw-editor END <SCRIPT> -->
     <script>
@@ -370,7 +355,7 @@
             app = new ZXW_EditorApp();
             window.app_onload = () => { app.onload(); };
         }
-    </script>        
+    </script>
     <!-- zxw-editor END #3 -->
 
 </head>
@@ -429,9 +414,9 @@
     <div class="zxw-editor">
         <dialog style="display: flex; flex-direction: column;" id="HelpDialog">
             <h1 style="text-align: center;">User Guide</h1>
-                <div style="text-align: center;">
-                    α-<span><!--APPVERSION-->0.1.33</span>
-                </div>
+            <div style="text-align: center;">
+                α-<span><!--APPVERSION-->0.1.33</span>
+            </div>
             <section>
                 <h2>Overview</h2>
 
@@ -496,15 +481,17 @@
                 </ul>
                 <hr />
             </section>
-            
+
             <section>
                 <h2>Extensions</h2>
                 <div>
-                    zxw-editor is designed to be extended and 'subclassed'.  This is done by coding in Javascript (or Typescript) and creating a new class that extends the ZXW_EditorApp class
+                    zxw-editor is designed to be extended and 'subclassed'. This is done by coding in Javascript (or
+                    Typescript) and creating a new class that extends the ZXW_EditorApp class
                     in the base zxw-editor.html file.
 
-                    The zxw-editor.html source code has comments that indicate where to add code to extend the zxw-editor.html functionality. 
-                    These comments are marked with the text "\todo [subclasses]".  
+                    The zxw-editor.html source code has comments that indicate where to add code to extend the
+                    zxw-editor.html functionality.
+                    These comments are marked with the text "\todo [subclasses]".
                 </div>
                 <hr />
             </section>
