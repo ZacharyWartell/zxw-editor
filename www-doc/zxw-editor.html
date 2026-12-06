@@ -298,47 +298,79 @@
 
         //const DEV_MODE=true;      
         const DEV_MODE = false;
-        function zxw_editor_main() {
-            let helpDialog = document.getElementById("HelpDialog");
-            //document.getElementById("OpenButton").addEventListener('click', openCallback);
-            document.getElementById("SaveButton").addEventListener('click', saveCallback);
-            document.getElementById("RedactSaveButton").addEventListener('click', redactSaveCallback);
-            try {
-                buildHelpDialog();
-            }
-            catch (e) {
-                console.log("zxw-editor: Unable to build complete User Guide document");
+        class ZXW_EditorApp {
+            constructor() {
             }
 
-            window.helpDialog = helpDialog;
-
-            document.getElementById("EditMode").addEventListener('input',
-                (e) => {
-                    if (!DEV_MODE) {
-                        const ph = document.getElementById("PlaceHolder");
-                        if (ph !== null) ph.addEventListener('click',
-                            (e) => {
-                                const p = e.currentTarget.parentElement;
-                                e.currentTarget.remove()
-                                p.innerText = "... your content goes here ...";
-                            });
-                    }
-
-                    const ces = document.querySelectorAll("*[contenteditable]");
-                    for (let ce of ces) {
-                        ce.setAttribute("contenteditable", e.currentTarget.checked ? "true" : "false");
-                    }
+            onload() {
+                let helpDialog = document.getElementById("HelpDialog");
+                document.getElementById("OpenButton").addEventListener('click', (e) => { this.openCallback(); });
+                document.getElementById("SaveButton").addEventListener('click', saveCallback);
+                document.getElementById("RedactSaveButton").addEventListener('click', redactSaveCallback);
+                try {
+                    buildHelpDialog();
                 }
-            )
+                catch (e) {
+                    console.log("zxw-editor: Unable to build complete User Guide document");
+                }
+
+                window.helpDialog = helpDialog;
+
+                document.getElementById("EditMode").addEventListener('input',
+                    (e) => {
+                        if (!DEV_MODE) {
+                            const ph = document.getElementById("PlaceHolder");
+                            if (ph !== null) ph.addEventListener('click',
+                                (e) => {
+                                    const p = e.currentTarget.parentElement;
+                                    e.currentTarget.remove()
+                                    p.innerText = "... your content goes here ...";
+                                });
+                        }
+
+                        const ces = document.querySelectorAll("*[contenteditable]");
+                        for (let ce of ces) {
+                            ce.setAttribute("contenteditable", e.currentTarget.checked ? "true" : "false");
+                        }
+                    }
+                )
+                this.postLoad();
+            }
+
+            /**
+             * @brief openCallback is a hook for subclasses to add code that should be executed when the Open button is clicked.
+             * The default zxw-editor does not implement any functionality for the Open button, because one 'opens' zxw-editor.html by simply opening it in a browser.  
+             * However, subclasses may want to implement functionality for the Open button.
+             */
+            async openCallback() {
+                console.log("openCallback");
+            }
+
+            /**
+             * @brief postLoad is a hook for subclasses to add code that should be executed after the onload() function has completed.
+             */
+            postLoad() {
+                
+            }
+
+            //static app = 
         }
-        window.zxw_editor_main = zxw_editor_main;
         //window.helpDialog = helpDialog;
     </script>
     <!-- zxw-editor END <SCRIPT> -->
+    <script>
+        // disable if you subclass ZXW_EditorApp and hence are using an instance of your own subclass instead of ZXW_EditorApp
+        if (true) {
+            app = new ZXW_EditorApp();
+            window.app_onload = () => { app.onload(); };
+        }
+
+    </script>        
     <!-- zxw-editor END #3 -->
+
 </head>
 
-<body onload="zxw_editor_main();" style="overflow-y: auto;">
+<body onload="window.app_onload();" style="overflow-y: auto;">
     <!-- zxw-editor BEGIN #4 -->
     <!--
          All code delimited by 
