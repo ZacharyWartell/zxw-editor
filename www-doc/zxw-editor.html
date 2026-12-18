@@ -303,7 +303,7 @@
             onload() {
                 let helpDialog = document.getElementById("HelpDialog");
                 /**
-                 * These are all done conditionally since subclasses may not have these elements in their HTML, and hence the getElementById() will return null.
+                 * These are all done conditionally because subclasses may not have these elements in their HTML, and hence the getElementById() will return null.
                  */
                 const ob = document.getElementById("OpenButton");
                 if (ob !== null) ob.addEventListener('click', (e) => { this.openCallback(); });
@@ -320,7 +320,7 @@
 
                 window.helpDialog = helpDialog;
 
-                // conditional, since subclasses may not have these elements in their HTML
+                // done conditionally, because subclasses may not have these elements in their HTML
                 const emb = document.getElementById("EditMode");
                 if (emb !== null) {
                     emb.addEventListener('input',
@@ -364,6 +364,10 @@
                             console.log("STUB: [wip]\n",
                                         document.getSelection());
                             e.preventDefault();
+                        }
+                        else if (e.key == "s" && ((e.ctrlKey || e.metaKey) ))
+                        {
+                            saveCallback();
                         }
                     }
                 );
