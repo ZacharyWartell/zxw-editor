@@ -5,8 +5,8 @@ class WWWSource_
     constructor()
     {
         this.www = "www.zacharywartell.net/zxw-editor";
-        this.buildDate = "2026-12-20 10:40:08 -0500"; //#SCRIPT-BUILDDATE
-        this.appVersion = "0.1.46"; //#SCRIPT-APPVERSION
+        this.buildDate = "2026-12-20 13:35:55 -0500"; //BUILDDATE
+        this.appVersion = "0.1.64"; //APPVERSION
     }    
 }
 const WWWSource = new WWWSource_();
