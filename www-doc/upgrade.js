@@ -4,6 +4,7 @@ class WWWSource_
 {
     constructor()
     {
+        this.www = "www.zacharywartell.net/zxw-editor";
         this.buildDate = "2026-12-20 10:40:08 -0500"; //#SCRIPT-BUILDDATE
         this.appVersion = "0.1.46"; //#SCRIPT-APPVERSION
     }    
@@ -16,6 +17,8 @@ if ((app.buildDate == undefined && app.appVersion == undefined) ||
         console.log(
             `An update is available:
                  Current:   BuildDate ${app.buildDate} Version: ${app.appVersion}
-                 Availalbe: BuildDate ${WWWSource.buildDate} Version: ${WWWSource.appVersion}
+                    URL: ${document.URL}
+                 Available: BuildDate ${WWWSource.buildDate} Version: ${WWWSource.appVersion}
+                    URL: ${this.www}
             `);
     }
