@@ -86,17 +86,7 @@
         -->
         <!-- zxw-editor BEGIN <SCRIPT> -->            
      
-            
-        <!-- 
-        Learning Experiment:  this fails CORS when this .html is a URL type file:://
-        <script type="module">
-            if (true)
-            {
-                const module = await import("https://www.zacharywartell.net/zxw-editor/upgrade.js");
-                module.main();
-            }                       
-        </script>        
-        -->
+        
         
         <script class="zxw-editor">
             /**
@@ -339,8 +329,8 @@
                 constructor() {
                     this.disablePageRefreshKeyOnce = false;
                     /** do not edit the 2 lines below, they is automatically updated by the build process */            
-                    this.buildDate = "2026-12-20 11:39:27 -0500"; //#SCRIPT-BUILDDATE
-                    this.appVersion = "0.1.48"; //#SCRIPT-APPVERSION
+                    this.buildDate = "2026-12-20 11:58:08 -0500"; //#SCRIPT-BUILDDATE
+                    this.appVersion = "0.1.49"; //#SCRIPT-APPVERSION
                 }
 
                 onload() {
@@ -429,15 +419,29 @@
                 window.app_onload = () => { app.onload(); };
             }// \todo bug workaround this comment is prevent a bug in the save operation from deleting this '}' //
         </script>
-        <!-- DISABLED BY DEFAULT -->
+        <!-- DISABLED BY DEFAULT | End User can enable this line to check if executing (file:://) .html's embedded zxw-editor    
+             code is out of date.
+          -->
         <!-- 
         <script type="text/javascript" src="https://www.zacharywartell.net/zxw-editor/upgrade.js"></script>        
         -->  
         
         <!-- for DEV testing only          
-         <script type="text/javascript" src="https://www.zacharywartell.net/zxw-editor/upgrade.js"></script>                
-        -->  
+        <script type="text/javascript" src="https://www.zacharywartell.net/zxw-editor/upgrade.js"></script>                
         <script type="text/javascript" src="./upgrade.js"></script>                
+        -->
+
+        <!-- 
+        Learning Experiment:  this fails CORS when this .html is a URL type file:://
+        <script type="module">
+            if (true)
+            {
+                const module = await import("https://www.zacharywartell.net/zxw-editor/upgrade.js");
+                module.main();
+            }                       
+        </script>        
+        -->        
+        
     <!-- zxw-editor END #3 -->
 
 </head>
@@ -460,7 +464,7 @@
         <div class="zxw-editor" style="border: 1px black solid; padding: 2px; text-align: center;">
             <b><a target="_blank" href="https://github.com/ZacharyWartell/zxw-editor">zxw-editor</a></b> <sup><a
                     target="_blank"
-                    href="https://github.com/ZacharyWartell/zxw-editor/commits/main/"><!--APPVERSION-->0.1.48</a><span>(α)</span></sup>
+                    href="https://github.com/ZacharyWartell/zxw-editor/commits/main/"><!--APPVERSION-->0.1.49</a><span>(α)</span></sup>
             | Author:
             Zachary Wartell, License:
             <a rel="license" target="_blank" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative
@@ -500,7 +504,7 @@
         <dialog id="HelpDialog">
             <h1 style="text-align: center;">User Guide</h1>
             <div style="text-align: center;">
-                α-<span><!--APPVERSION-->0.1.48</span>
+                α-<span><!--APPVERSION-->0.1.49</span>
             </div>
             <section>
                 <h2>Overview</h2>

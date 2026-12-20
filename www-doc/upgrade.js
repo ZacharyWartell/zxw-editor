@@ -19,6 +19,6 @@ if ((app.buildDate == undefined && app.appVersion == undefined) ||
                  Current:   BuildDate ${app.buildDate} Version: ${app.appVersion}
                     URL: ${document.URL}
                  Available: BuildDate ${WWWSource.buildDate} Version: ${WWWSource.appVersion}
-                    URL: ${this.www}
+                    URL: ${WWWSource.www}
             `);
     }
