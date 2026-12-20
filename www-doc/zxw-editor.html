@@ -85,13 +85,19 @@
                 - @author Zachary Justin Wartell, 2026.
         -->
         <!-- zxw-editor BEGIN <SCRIPT> -->            
+     
+            
         <!-- 
-        <script type="text/javascript" src="https://www.zacharywartell.net/zxw-editor/upgrade.js"></script>        
-        -->  
+        Learning Experiment:  this fails CORS when this .html is a URL type file:://
+        <script type="module">
+            if (true)
+            {
+                const module = await import("https://www.zacharywartell.net/zxw-editor/upgrade.js");
+                module.main();
+            }                       
+        </script>        
+        -->
         
-        <!--           
-        <script type="text/javascript" src="./upgrade.js"></script>        
-        -->  
         <script class="zxw-editor">
             /**
              * learning exercise about CORS, file: , PWA's, IWA's
@@ -423,6 +429,15 @@
                 window.app_onload = () => { app.onload(); };
             }// \todo bug workaround this comment is prevent a bug in the save operation from deleting this '}' //
         </script>
+        <!-- DISABLED BY DEFAULT -->
+        <!-- 
+        <script type="text/javascript" src="https://www.zacharywartell.net/zxw-editor/upgrade.js"></script>        
+        -->  
+        
+        <!-- for DEV testing only          
+         <script type="text/javascript" src="https://www.zacharywartell.net/zxw-editor/upgrade.js"></script>                
+        -->  
+        <script type="text/javascript" src="./upgrade.js"></script>                
     <!-- zxw-editor END #3 -->
 
 </head>
