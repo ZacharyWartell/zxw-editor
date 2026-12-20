@@ -85,32 +85,6 @@
                 - @author Zachary Justin Wartell, 2026.
         -->
         <!-- zxw-editor BEGIN SCRIPT -->                         
-        <script>
-             /**
-             * learning exercise about CORS, file: , PWA's, IWA's
-             */
-            /*
-            async function testFetch()
-                {
-                    // const url = "https://www.zacharywartell.net/zxw-editor/zxw-editor.html";
-                    //const url = "./zxw-editor.html";
-                    const url = "/zxw-editor.html";
-                    try {
-                        const response = await fetch(url,{mode:"cors",method: "GET"});
-                        if (!response.ok) {
-                            throw new Error(`Response status: ${response.status}`);
-                        }
-
-                        const result = await response.json();
-                        console.log(result);
-                    } catch (error) {
-                        console.error(error.message);
-                    }
-                }
-            window.testFetch = testFetch;
-            */
-           console.log("experimental");///
-        </script>
         <script class="zxw-editor">                       
             /**
             Note On: "A Document that prints itself"
@@ -160,63 +134,93 @@
                     rfs.push(f);
                 }
 
-                // Write the contents of the file to the stream.
-                let wholeDoc = new XMLSerializer().serializeToString(document);
+                const METHOD=0
 
-                /** handle script fixups
-                 * 
-                 *  i.e. XMLSerializer() converts operator characters to HTML entities (i.e. > to \u0026 gt;") which is not desired for <SCRIPT> elements since the content is typically JavaScript text.
-                 */
-                //let splits = wholeDoc.split(/\u003C\u002Fscript\u003E|\u003Cscript\u003E/);
-                //let splitsStartScript = wholeDoc.split(/\u003Cscript[^\u003E]*\u003E/);  // start script tag
-                let splitsStartScript = wholeDoc.split(/\u003Cscript\u003E/);  // start script tag            
-                wholeDoc = "";
-                wholeDoc += splitsStartScript[0];
-                for (let i = 1; i < splitsStartScript.length; i++) {
-                    const splitsEndScript = splitsStartScript[i].split(/[^>]\u003C\/script\u003E/); // end script tag
-                    if (splitsEndScript.length == 1) {
-                        wholeDoc += splitsEndScript[0];
+                if (METHOD==1)
+                {
+                    // Write the contents of the file to the stream.
+                    let wholeDoc = new XMLSerializer().serializeToString(document);
+
+                    /** handle script fixups
+                     * 
+                     *  i.e. XMLSerializer() converts operator characters to HTML entities (i.e. > to \u0026 gt;") which is not desired for <SCRIPT> elements since the content is typically JavaScript text.
+                     */
+                    //let splits = wholeDoc.split(/\u003C\u002Fscript\u003E|\u003Cscript\u003E/);
+                    //let splitsStartScript = wholeDoc.split(/\u003Cscript[^\u003E]*\u003E/);  // start script tag
+                    let splitsStartScript = wholeDoc.split(/\u003Cscript\u003E/);  // start script tag            
+                    wholeDoc = "";
+                    wholeDoc += splitsStartScript[0];
+                    for (let i = 1; i < splitsStartScript.length; i++) {
+                        const splitsEndScript = splitsStartScript[i].split(/[^>]\u003C\/script\u003E/); // end script tag
+                        if (splitsEndScript.length == 1) {
+                            wholeDoc += splitsEndScript[0];
+                        }
+                        else if (splitsEndScript.length == 2) {
+                            const fixup = splitsEndScript[0].replaceAll("\u0026gt;", ">").replaceAll("\u0026lt;", "<").replaceAll("\u0026amp;", "&");
+                            wholeDoc += "\u003Cscript\u003E" + fixup + "\u003C\u002Fscript\u003E";
+                            wholeDoc += splitsEndScript[1];
+                        }
                     }
-                    else if (splitsEndScript.length == 2) {
-                        const fixup = splitsEndScript[0].replaceAll("\u0026gt;", ">").replaceAll("\u0026lt;", "<").replaceAll("\u0026amp;", "&");
-                        wholeDoc += "\u003Cscript\u003E" + fixup + "\u003C\u002Fscript\u003E";
-                        wholeDoc += splitsEndScript[1];
+                    // wholeDoc = "";
+                    // for (let i = 0; i < splits.length; i++) {
+                    //     if (i % 2 == 0) {// odd members are not <SCRIPT> elements
+                    //         wholeDoc += splits[i];
+                    //     }
+                    //     else {// even members are <SCRIPT> elements, so undo XMLSerializer conversion of certain characters into htmt entities (i.e. > to &amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; )
+                    //         /**
+                    //          *  \todo this list is incomplete, need to find listing inte HTML spec's page and convert it into code...
+                    //          */
+                    //         const fixup = splits[i].replaceAll("\u0026gt;", ">").replaceAll("\u0026lt;", "<");
+                    //         wholeDoc += "\u003Cscript\u003E" + fixup + "\u003C\u002Fscript\u003E";
+                    //     }
+                    // }
+
+                    /*
+                    handle style fixups
+                
+                    i.e. XMLSerializer() converts operator characters to HTML entities (i.e. > to \u0026 gt;") which is not desired for <STYLE> elements since the content is typically JavaScript text.
+                    */
+                    splits = wholeDoc.split(/\u003C\u002Fstyle\u003E|\u003Cstyle.*\u003E/);
+                    wholeDoc = "";
+                    for (let i = 0; i < splits.length; i++) {
+                        if (i % 2 == 0) {// odd members are not <STYLE> elements
+                            wholeDoc += splits[i];
+                        }
+                        else {// even members are <STYLE> elements, so undo XMLSerializer conversion of certain characters into htmt entities (i.e. > to &amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; )
+                            /**
+                             *  \todo this list is incomplete, need to find listing inte HTML spec's page and convert it into code...
+                             */
+                            const fixup = splits[i].replaceAll("\u0026gt;", "\u003E").replaceAll("\u0026lt;", "\u003C");
+                            wholeDoc += "\u003Cstyle\u003E" + fixup + "\u003C\u002Fstyle\u003E";
+                        }
                     }
                 }
-                // wholeDoc = "";
-                // for (let i = 0; i < splits.length; i++) {
-                //     if (i % 2 == 0) {// odd members are not <SCRIPT> elements
-                //         wholeDoc += splits[i];
-                //     }
-                //     else {// even members are <SCRIPT> elements, so undo XMLSerializer conversion of certain characters into htmt entities (i.e. > to &amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; )
-                //         /**
-                //          *  \todo this list is incomplete, need to find listing inte HTML spec's page and convert it into code...
-                //          */
-                //         const fixup = splits[i].replaceAll("\u0026gt;", ">").replaceAll("\u0026lt;", "<");
-                //         wholeDoc += "\u003Cscript\u003E" + fixup + "\u003C\u002Fscript\u003E";
-                //     }
-                // }
-
-                /*
-                handle style fixups
-            
-                i.e. XMLSerializer() converts operator characters to HTML entities (i.e. > to \u0026 gt;") which is not desired for <STYLE> elements since the content is typically JavaScript text.
-                */
-                splits = wholeDoc.split(/\u003C\u002Fstyle\u003E|\u003Cstyle.*\u003E/);
-                wholeDoc = "";
-                for (let i = 0; i < splits.length; i++) {
-                    if (i % 2 == 0) {// odd members are not <STYLE> elements
-                        wholeDoc += splits[i];
-                    }
-                    else {// even members are <STYLE> elements, so undo XMLSerializer conversion of certain characters into htmt entities (i.e. > to &amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; )
-                        /**
-                         *  \todo this list is incomplete, need to find listing inte HTML spec's page and convert it into code...
-                         */
-                        const fixup = splits[i].replaceAll("\u0026gt;", "\u003E").replaceAll("\u0026lt;", "\u003C");
-                        wholeDoc += "\u003Cstyle\u003E" + fixup + "\u003C\u002Fstyle\u003E";
+                else
+                {
+                    /**                     
+                     */
+                    wholeDoc=`<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml">`;
+                    for (let part of [document.head,document.body])
+                    {
+                        wholeDoc += part==document.head ? '<head>' : '<body>';
+                        let walker = document.createTreeWalker(part, NodeFilter.SHOW_ALL);
+                        for (let node = walker.firstChild(); node !== null; node = walker.nextSibling())
+                            {                            
+                                if (node instanceof HTMLElement)
+                                    wholeDoc += node.outerHTML;
+                                else if (node instanceof Comment)
+                                    wholeDoc += "<!--" + node.data + "-->";
+                                // else if (node instanceof CharacterData)
+                                //     wholeDoc += node.data;
+                                else if (node instanceof Node)
+                                    wholeDoc += node.textContent;
+                                else     
+                                    throw "node instanceof ???"
+                            }   
+                        wholeDoc += part==document.head ? '</head>' : '</body>';                                            
                     }
                 }
-
+              
                 /**
                  * these are needed/useful when zxw-edtior.html is server over http, but must be removed
                  * when saving to a local .html file that will later be openned from the local file system
