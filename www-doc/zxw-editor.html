@@ -202,7 +202,10 @@
                     wholeDoc=`<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml">`;
                     for (let part of [document.head,document.body])
                     {
-                        wholeDoc += part==document.head ? '<head>' : '<body>';
+                        if (part==document.head)
+                            wholeDoc += '<head>';
+                        else
+                            wholeDoc += `<body onload="window.app_onload();" style="overflow-y: auto;">`;
                         let walker = document.createTreeWalker(part, NodeFilter.SHOW_ALL);
                         for (let node = walker.firstChild(); node !== null; node = walker.nextSibling())
                             {                            
@@ -350,8 +353,8 @@
                 constructor() {
                     this.disablePageRefreshKeyOnce = false;
                     /** do not edit the 2 lines below, they is automatically updated by the build process */            
-                    this.buildDate = "2026-12-20 13:35:55 -0500"; //#SCRIPT-BUILDDATE
-                    this.appVersion = "0.1.64"; //#SCRIPT-APPVERSION
+                    this.buildDate = "2026-12-20 21:53:32 -0500"; //#SCRIPT-BUILDDATE
+                    this.appVersion = "0.1.65"; //#SCRIPT-APPVERSION
                 }
 
                 onload() {
@@ -469,7 +472,7 @@
         <div class="zxw-editor" style="border: 1px black solid; padding: 2px; text-align: center;">
             <b><a target="_blank" href="https://github.com/ZacharyWartell/zxw-editor">zxw-editor</a></b> <sup><a
                     target="_blank"
-                    href="https://github.com/ZacharyWartell/zxw-editor/commits/main/"><!--APPVERSION-->0.1.64</a><span>(α)</span></sup>
+                    href="https://github.com/ZacharyWartell/zxw-editor/commits/main/"><!--APPVERSION-->0.1.65</a><span>(α)</span></sup>
             | Author:
             Zachary Wartell, License:
             <a rel="license" target="_blank" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative
@@ -511,7 +514,7 @@
         <dialog id="HelpDialog">
             <h1 style="text-align: center;">User Guide</h1>
             <div style="text-align: center;">
-                α-<span><!--APPVERSION-->0.1.64</span>
+                α-<span><!--APPVERSION-->0.1.65</span>
             </div>
             <section>
                 <h2>Overview</h2>
