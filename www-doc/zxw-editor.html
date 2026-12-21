@@ -305,6 +305,24 @@
                 return;
             }
 
+
+            async function checkForUpdate()
+            {
+                confirm("To check for zxw-editor updates, you must for save the current file");
+                // save any of the users changes to the div#UserDocument 
+                await saveCallback();
+                // inject 
+                const script = document.createElement("script");
+                script = document.head.appendChild(script);
+                script.setAttribute("type","text/javascript");
+                script.setAttribute("src","https://www.zacharywartell.net/zxw-editor/update.js");
+
+                // save file:// .html file with modified header
+                await saveCallback();  
+                
+                window.location.reload();
+            }
+
             function buildHelpDialog() {
                 const docSplit = DOCS.split("@#");
                 for (let s of docSplit) {
@@ -347,6 +365,9 @@
                     if (sb !== null) sb.addEventListener('click', saveCallback);
                     const rsb = document.getElementById("RedactSaveButton");
                     if (rsb !== null) rsb.addEventListener('click', redactSaveCallback);
+                    const cfub = document.getElementById("CheckForUpdateButton");
+                    if (cfub !== null) rsb.addEventListener('click', checkForUpdate);                    
+
                     try {
                         buildHelpDialog();
                     }
@@ -464,6 +485,8 @@
                 <input type="checkbox" id="EditMode" value="EditMode" />
             </div>
             <button id="HelpButton" onclick="window.helpDialog.showModal();">Help</button>
+            |
+            <button id="CheckForUpdateButton">Check for Update</button>
             <!-- 
             <button id="HelpButton" onclick="window.testFetch();">Test Fetch</button>
             -->
