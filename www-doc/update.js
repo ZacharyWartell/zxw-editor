@@ -6,8 +6,8 @@ class WWWSource_
     {
         //this.www = "www.zacharywartell.net/zxw-editor";
         this.www = "127.0.0.1:8082/zxw-editor";
-        this.buildDate = "2026-12-20 21:59:09 -0500"; //BUILDDATE
-        this.appVersion = "0.1.67"; //APPVERSION
+        this.buildDate = "2026-12-20 23:12:48 -0500"; //BUILDDATE
+        this.appVersion = "0.1.69"; //APPVERSION
     }    
 }
 const WWWSource = new WWWSource_();
@@ -26,7 +26,7 @@ if ((app.buildDate == undefined && app.appVersion == undefined) ||
         let doUpdate=confirm(message);
         if (doUpdate)
         {
-            console.log("User chose update.");
+            console.log("User chose update.");            
         }
         else
         {
