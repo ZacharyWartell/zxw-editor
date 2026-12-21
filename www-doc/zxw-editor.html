@@ -113,7 +113,7 @@
             Note the used of unicode escape sequences in some of the strings below are necessary to avoid
             replacing characters in situations they should not be replaced.
             */
-            async function saveDOM(handle) {
+            async function saveDOM(handle,inject=false) {
                 // Create a FileSystemWritableFileStream to write to.
                 const writable = await handle.createWritable();
 
@@ -218,9 +218,18 @@
                                 else if (node instanceof Node)
                                     wholeDoc += node.textContent;
                                 else     
-                                    throw "node instanceof ???"
+                                    throw "node instanceof ???";
                             }   
-                        wholeDoc += part==document.head ? '</head>' : '</body>';                                            
+
+                        if(part==document.head)
+                        {
+                            if (inject)                                
+                                wholeDoc += `<script type="text/javascript" src="${app.wwwSource}/update.js"><\u002Fscript>`;
+                            wholeDoc += '</head>'; 
+                            console.log("</head>");                                          
+                        }
+                        else
+                            wholeDoc += '</body>';                                            
                     }
                 }
               
@@ -250,9 +259,10 @@
                 }
                 console.log("saveDOM complete");
             }
-            async function saveCallback() {
+            async function saveCallback(inject=false) {
+                console.log("inject:", inject);
                 if (fileHandle !== null)
-                    await saveDOM(fileHandle);
+                    await saveDOM(fileHandle,inject);
                 else {
                     const splits = document.documentURI.split("/");
                     //const dir = FileSystemDirectoryHandle.getDirectoryHandle(decodeURIComponent(document.documentURI).replace(/\/.*\.html/,""));
@@ -311,17 +321,18 @@
 
             async function checkForUpdate()
             {
+                console.log("async function checkForUpdate()");
                 confirm("To check for zxw-editor updates, you must for save the current file");
                 // save any of the users changes to the div#UserDocument 
-                await saveCallback();
+                await saveCallback(true);
                 // inject 
-                const script = document.createElement("script");
-                script = document.head.appendChild(script);
-                script.setAttribute("type","text/javascript");
-                script.setAttribute("src","https://www.zacharywartell.net/zxw-editor/update.js");
+                // const script = document.createElement("script");
+                // script = document.head.appendChild(script);
+                // script.setAttribute("type","text/javascript");
+                // script.setAttribute("src","https://www.zacharywartell.net/zxw-editor/update.js");
 
-                // save file:// .html file with modified header
-                await saveCallback();  
+                // // save file:// .html file with modified header
+                // await saveCallback();  
                 
                 window.location.reload();
             }
@@ -353,8 +364,10 @@
                 constructor() {
                     this.disablePageRefreshKeyOnce = false;
                     /** do not edit the 2 lines below, they is automatically updated by the build process */            
-                    this.buildDate = "2026-12-20 21:53:32 -0500"; //#SCRIPT-BUILDDATE
-                    this.appVersion = "0.1.65"; //#SCRIPT-APPVERSION
+                    this.buildDate = "2026-12-20 21:59:09 -0500"; //#SCRIPT-BUILDDATE
+                    this.appVersion = "0.1.67"; //#SCRIPT-APPVERSION
+                    //this.wwwSource = "https://www.zacharywartell.net/zxw-editor/";
+                    this.wwwSource = "https://127.0.0.1:8082/";
                 }
 
                 onload() {
@@ -369,7 +382,18 @@
                     const rsb = document.getElementById("RedactSaveButton");
                     if (rsb !== null) rsb.addEventListener('click', redactSaveCallback);
                     const cfub = document.getElementById("CheckForUpdateButton");
-                    if (cfub !== null) rsb.addEventListener('click', checkForUpdate);                    
+                    const baseURL=document.URL.slice(0,document.URL.lastIndexOf('/'))+"/"
+                    if (cfub !== null)
+                    {  
+                        if (baseURL == this.wwwSource)
+                            cfub.setAttribute('hidden','true');
+                        else
+                        {
+                            cfub.removeAttribute('hidden');
+                            cfub.addEventListener('click', checkForUpdate);                    
+                        }                            
+                    }
+                     
 
                     try {
                         buildHelpDialog();
@@ -472,7 +496,7 @@
         <div class="zxw-editor" style="border: 1px black solid; padding: 2px; text-align: center;">
             <b><a target="_blank" href="https://github.com/ZacharyWartell/zxw-editor">zxw-editor</a></b> <sup><a
                     target="_blank"
-                    href="https://github.com/ZacharyWartell/zxw-editor/commits/main/"><!--APPVERSION-->0.1.65</a><span>(α)</span></sup>
+                    href="https://github.com/ZacharyWartell/zxw-editor/commits/main/"><!--APPVERSION-->0.1.67</a><span>(α)</span></sup>
             | Author:
             Zachary Wartell, License:
             <a rel="license" target="_blank" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative
@@ -514,7 +538,7 @@
         <dialog id="HelpDialog">
             <h1 style="text-align: center;">User Guide</h1>
             <div style="text-align: center;">
-                α-<span><!--APPVERSION-->0.1.65</span>
+                α-<span><!--APPVERSION-->0.1.67</span>
             </div>
             <section>
                 <h2>Overview</h2>
